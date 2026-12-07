@@ -37,7 +37,7 @@ def editar_categoria(request, id):
          form = CategoriaForm(instance=categoria)
     return render(request, 'categoria/formulario.html', {'form': form,})
 
-def detalhar_categoria(request, id):
+def detalhes_categoria(request, id):
     categoria = Categoria.objects.get(pk=id)
     return render(request, 'categoria/detalhes.html', {'categoria': categoria})
 
