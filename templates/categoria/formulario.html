@@ -6,6 +6,7 @@
 
 {% block conteudo  %}
 <form method="post">
+    {% csrf_token %}
     <input type="hidden" name="csrfmiddlewaretoken" value="tvLVjKYxiiFnkB9a539tjzHrBb2Ixq0qRCt2kYsLvNRR65NHFPKOUyawq3mxm905">
     {{ form.as_p }}
 
