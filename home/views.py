@@ -16,8 +16,7 @@ def form_categoria(request):
     if request.method == 'POST':
        form = CategoriaForm(request.POST) # instancia o modelo com os dados do form
        if form.is_valid():# faz a validação do formulário
-            form.save() # salva a instancia do modelo no banco de dados
-            messages.success(request, "Operação realizada com sucesso!")
+            form.save() # salva a instancia do modelo no banco de dados            
             pass
             return redirect('categoria') # redireciona para a listagem
     else:# método é get, novo registro
