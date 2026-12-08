@@ -17,6 +17,8 @@ def form_categoria(request):
        form = CategoriaForm(request.POST) # instancia o modelo com os dados do form
        if form.is_valid():# faz a validação do formulário
             form.save() # salva a instancia do modelo no banco de dados
+            messages.success(request, "Operação realizada com sucesso!")
+            pass
             return redirect('categoria') # redireciona para a listagem
     else:# método é get, novo registro
         form = CategoriaForm() # formulário vazio
@@ -24,6 +26,7 @@ def form_categoria(request):
         'form':form,
     }
     return render(request, 'categoria/formulario.html', contexto)
+
 
 def editar_categoria(request, id):
     categoria = Categoria.objects.get(pk=id)
@@ -37,7 +40,7 @@ def editar_categoria(request, id):
          form = CategoriaForm(instance=categoria)
     return render(request, 'categoria/formulario.html', {'form': form,})
 
-def detalhar_categoria(request, id):
+def detalhes_categoria(request, id):
     categoria = Categoria.objects.get(pk=id)
     return render(request, 'categoria/detalhes.html', {'categoria': categoria})
 
