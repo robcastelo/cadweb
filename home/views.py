@@ -57,6 +57,9 @@ def remover_categoria(request, id):
     categoria.delete()
     return redirect('categoria')
 
+############################# VIEWS PARA CLIENTE ############################
+
+
 def cliente(request):
     contexto = {
         'lista': Cliente.objects.all().order_by('-id'),
