@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from .models import *
 from .forms import *
 from django.contrib import messages
+from django.http import JsonResponse
+from django.apps import apps
 
 def index(request):
     return render(request,'index.html')
@@ -104,3 +106,71 @@ def remover_cliente(request, id):
     cliente.delete()
     return redirect('cliente')
 
+
+############################ VIEWS PARA PRODUTO ############################
+
+def produto(request):
+    contexto = {
+        'lista': Produto.objects.all().order_by('-id'),
+    }
+    return render(request, 'produto/lista.html', contexto)
+
+
+def form_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com sucesso!')
+            return redirect('produto')
+    else:
+        form = ProdutoForm()
+
+    return render(request, 'produto/form.html', {'form': form})
+
+
+def editar_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, instance=produto)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com sucesso!')
+            return redirect('produto')
+    else:
+        form = ProdutoForm(instance=produto)
+
+    return render(request, 'produto/form.html', {'form': form})
+
+
+def detalhes_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    contexto = {
+        'produto': produto,
+    }
+
+    return render(request, 'produto/detalhes.html', contexto)
+
+
+def remover_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    if request.method == 'POST':
+        produto.delete()
+        messages.success(request, 'Registro excluído com sucesso!')
+
+    return redirect('produto')
