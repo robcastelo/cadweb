@@ -205,3 +205,11 @@ def buscar_dados(request, app_modelo):
     resultados = modelo.objects.filter(nome__icontains=termo)
     dados = [{'id': obj.id, 'nome': obj.nome} for obj in resultados]
     return JsonResponse(dados, safe=False)
+
+
+def teste1(request):
+     return render(request, 'testes/teste1.html')
+ 
+def teste2(request):
+    return render(request, 'testes/teste2.html')
+
